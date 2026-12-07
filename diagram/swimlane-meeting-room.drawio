@@ -1,0 +1,446 @@
+<!DOCTYPE mxfile SYSTEM "http://www.jgraph.com/mxfile.dtd">
+<mxfile host="drawio" agent="clawhunt-delivery-agent" type="device" version="24.7.17">
+  <diagram id="swimlane-2730" name="会议室预订流程泳道图">
+    <mxGraphModel dx="2400" dy="3665" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="3665" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="会议室预订流程泳道图：冲突校验、额度扣减、签到释放与计费" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontColor=#1F3864;whiteSpace=wrap;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="14" width="2400" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="S1-BP-014 · 会员空间平台 · 泳道到岗位：会员企业员工 / 企业管理员 / 前台 / 财务 / 会员空间平台 · 图中数值均为建议值，逐项标注「待客户确认」" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#444B55;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="56" width="2320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-member" value="会员企业员工" style="swimlane;horizontal=1;startSize=64;fillColor=#1F3864;swimlaneFillColor=#FBFCFE;strokeColor=#9AA5B1;fontColor=#FFFFFF;fontSize=18;fontStyle=1;swimlaneLine=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="100" width="430" height="3514" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-admin" value="企业管理员" style="swimlane;horizontal=1;startSize=64;fillColor=#1F3864;swimlaneFillColor=#FBFCFE;strokeColor=#9AA5B1;fontColor=#FFFFFF;fontSize=18;fontStyle=1;swimlaneLine=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="100" width="430" height="3514" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-front" value="前台" style="swimlane;horizontal=1;startSize=64;fillColor=#1F3864;swimlaneFillColor=#FBFCFE;strokeColor=#9AA5B1;fontColor=#FFFFFF;fontSize=18;fontStyle=1;swimlaneLine=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="890" y="100" width="430" height="3514" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-finance" value="财务" style="swimlane;horizontal=1;startSize=64;fillColor=#1F3864;swimlaneFillColor=#FBFCFE;strokeColor=#9AA5B1;fontColor=#FFFFFF;fontSize=18;fontStyle=1;swimlaneLine=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="100" width="430" height="3514" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-platform" value="会员空间平台" style="swimlane;horizontal=1;startSize=64;fillColor=#1F3864;swimlaneFillColor=#FBFCFE;strokeColor=#9AA5B1;fontColor=#FFFFFF;fontSize=18;fontStyle=1;swimlaneLine=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1750" y="100" width="620" height="3514" as="geometry" />
+        </mxCell>
+        <object id="S01" label="起点：会员在小程序&#10;选择会议室与时段" stepId="S01" kind="start" lane="会员企业员工">
+          <mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-member">
+            <mxGeometry x="75.0" y="110" width="280" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S02" label="前台代客预订&#10;（代客选房并下单）" stepId="S02" kind="task" lane="前台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-front">
+            <mxGeometry x="75.0" y="110" width="280" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S03" label="校验时段冲突与预订权限：&#10;会员等级可订范围 / 最多提前 14 天（待客户确认）&#10;单次时长上限（待客户确认）" stepId="S03" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="100.0" y="270" width="420" height="104" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S04" label="校验通过？" stepId="S04" kind="gateway" lane="会员空间平台">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="190.0" y="430" width="240" height="124" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S05" label="调整时段或放弃预订&#10;（提示冲突 / 超限原因）" stepId="S05" kind="task" lane="会员企业员工">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-member">
+            <mxGeometry x="70.0" y="430" width="290" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S06" label="权益额度判断&#10;（排他）" stepId="S06" kind="gateway" lane="会员空间平台" exclusiveGateway="1" branchCount="3">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="185.0" y="590" width="250" height="130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S07" label="① 额度内：直接预订&#10;并扣减权益额度" stepId="S07" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="20" y="750" width="250" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S08" label="② 超额度：按价目表&#10;计费并记录预估费用" stepId="S08" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="330" y="750" width="250" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S09" label="企业管理员审批预订申请&#10;（状态=待审批）&#10;审批通过 / 驳回" stepId="S09" kind="task" lane="企业管理员">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-admin">
+            <mxGeometry x="70.0" y="750" width="290" height="104" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S10" label="预订成功：状态=已预订 → 待签到&#10;发送预订成功通知（模板消息）" stepId="S10" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="100.0" y="910" width="420" height="104" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S11" label="收到驳回通知：&#10;调整申请或放弃" stepId="S11" kind="task" lane="会员企业员工">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-member">
+            <mxGeometry x="75.0" y="1070" width="280" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S12" label="定时事件&#10;开始前&#10;15 分钟&#10;待客户确认" stepId="S12" kind="timer" lane="会员空间平台" timerEvent="1">
+          <mxCell style="shape=doubleEllipse;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="245.0" y="1070" width="130" height="130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S13" label="到场签到&#10;（小程序扫码签到）" stepId="S13" kind="task" lane="会员企业员工">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-member">
+            <mxGeometry x="75.0" y="1230" width="280" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S14" label="前台现场签到 / 核验身份&#10;（代客签到）" stepId="S14" kind="task" lane="前台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-front">
+            <mxGeometry x="70.0" y="1230" width="290" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S15" label="开始后 15 分钟内&#10;已签到？&#10;（待客户确认）" stepId="S15" kind="gateway" lane="会员空间平台">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="160.0" y="1390" width="300" height="140" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S16" label="使用中（状态=使用中）&#10;如需延长：提交延长申请" stepId="S16" kind="task" lane="会员企业员工">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-member">
+            <mxGeometry x="65.0" y="1550" width="300" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S17" label="定时事件&#10;未签到&#10;15 分钟&#10;待客户确认" stepId="S17" kind="timer" lane="会员空间平台" timerEvent="1">
+          <mxCell style="shape=doubleEllipse;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=11;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="245.0" y="1550" width="130" height="130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S18" label="前台现场调换房间&#10;（代客换房）" stepId="S18" kind="task" lane="前台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-front">
+            <mxGeometry x="75.0" y="1710" width="280" height="84" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S19" label="自动释放预订（状态=已释放）&#10;记录 1 次爽约（待客户确认）&#10;通知会员与前台" stepId="S19" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="110.0" y="1710" width="400" height="112" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S20" label="后续 / 目标时段&#10;是否空闲？" stepId="S20" kind="gateway" lane="会员空间平台">
+          <mxCell style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="175.0" y="1870" width="270" height="130" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S21" label="同意延长 → 更新占用时段&#10;换房成功 → 更新房间与时段" stepId="S21" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="110.0" y="2030" width="400" height="104" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S22" label="使用结束：记录实际使用时长&#10;（状态=已完成）" stepId="S22" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="130.0" y="2190" width="360" height="104" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S23" label="超额费用按价目表计算（金额以「分」整数存储）&#10;→ 生成账单明细" stepId="S23" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="100.0" y="2350" width="420" height="104" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S24" label="月度汇总：&#10;生成月度账单" stepId="S24" kind="task" lane="财务">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-finance">
+            <mxGeometry x="65.0" y="2510" width="300" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S25" label="催缴子流程：&#10;账单提醒与催缴" stepId="S25" kind="task" lane="财务">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-finance">
+            <mxGeometry x="65.0" y="2670" width="300" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S26" label="终点：使用记录生成，&#10;超额部分进入月度账单" stepId="S26" kind="end" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="120.0" y="2670" width="380" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S27" label="取消申请&#10;（已预订 / 待签到，填写原因）" stepId="S27" kind="task" lane="会员企业员工">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-member">
+            <mxGeometry x="55.0" y="2830" width="320" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S28" label="前台代客取消&#10;（代客提交取消申请）" stepId="S28" kind="task" lane="前台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-front">
+            <mxGeometry x="70.0" y="2830" width="290" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S29" label="判定取消时点：开始前 ≥2 小时不扣额度；&#10;&lt;2 小时按预订时长扣额度（待客户确认）&#10;→ 状态=已取消" stepId="S29" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="90.0" y="2990" width="440" height="120" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S30" label="收到取消结果&#10;与额度变动通知" stepId="S30" kind="end" lane="会员企业员工">
+          <mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-member">
+            <mxGeometry x="75.0" y="3150" width="280" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S31" label="爽约判定与限制：单月爽约 &gt;3 次 → 限制预订 7 天&#10;（状态=爽约）（待客户确认）" stepId="S31" kind="task" lane="会员空间平台">
+          <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
+            <mxGeometry x="90.0" y="3150" width="440" height="120" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="S32" label="收到预订限制通知&#10;7 天内不可预订（待客户确认）" stepId="S32" kind="end" lane="会员企业员工">
+          <mxCell style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-member">
+            <mxGeometry x="60.0" y="3310" width="310" height="90" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="e01" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S01" target="S03">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="217.0" y="330.0" />
+              <mxPoint x="1980.0" y="330.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e02" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S02" target="S03">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1105.0" y="344.0" />
+              <mxPoint x="2130.0" y="344.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e03" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S03" target="S04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e04" value="否：冲突 / 超限" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S04" target="S05">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e05" value="重新选择时段" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S05" target="S01">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e06" value="是：校验通过" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S04" target="S06">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e07" value="① 额度内" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S06" target="S07">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2060.0" y="828.0" />
+              <mxPoint x="1895.0" y="828.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e08" value="② 超额度" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S06" target="S08">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2060.0" y="828.0" />
+              <mxPoint x="2205.0" y="828.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e09" value="③ 需企业审批" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S06" target="S09">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="675.0" y="755.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S07" target="S10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1895.0" y="978.0" />
+              <mxPoint x="1975.0" y="978.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S08" target="S10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2205.0" y="978.0" />
+              <mxPoint x="2125.0" y="978.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="审批通过" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S09" target="S10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="709.8" y="988.0" />
+              <mxPoint x="2050.0" y="988.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="驳回" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S09" target="S11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="602.5" y="1000.0" />
+              <mxPoint x="245.0" y="1000.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S10" target="S12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S12" target="S13">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2060.0" y="1300.0" />
+              <mxPoint x="245.0" y="1300.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S13" target="S15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245.0" y="1448.0" />
+              <mxPoint x="2270.0" y="1448.0" />
+              <mxPoint x="2270.0" y="1560.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S14" target="S15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1105.0" y="1476.0" />
+              <mxPoint x="2060.0" y="1476.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="是：已签到" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S15" target="S16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245.0" y="1560.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="否：未签到" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S15" target="S17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S17" target="S19">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" value="延长申请" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S16" target="S20">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245.0" y="1775.0" />
+              <mxPoint x="1800.0" y="1775.0" />
+              <mxPoint x="1800.0" y="2030.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" value="换房：复核目标房间" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S18" target="S20">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1105.0" y="1930.0" />
+              <mxPoint x="2330.0" y="1930.0" />
+              <mxPoint x="2330.0" y="2030.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="是：同意" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S20" target="S21">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="否：拒绝" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S20" target="S22">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2127.5" y="2115.0" />
+              <mxPoint x="1825.0" y="2115.0" />
+              <mxPoint x="1825.0" y="2342.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S21" target="S22">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e26" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S22" target="S23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e27" value="账单明细（分）" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S23" target="S24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1535.0" y="2502.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e28" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S24" target="S25">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e29" value="超额部分进入月度账单" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S23" target="S26">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e30" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S25" target="S26">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e31" value="中断：取消（已预订 / 待签到）" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;dashed=1;" edge="1" parent="1" source="S10" target="S27">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1770.0" y="1025.6" />
+              <mxPoint x="1770.0" y="2915.0" />
+              <mxPoint x="60.0" y="2915.0" />
+              <mxPoint x="60.0" y="2975.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e32" value="提交取消" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S27" target="S29">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245.0" y="3150.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e33" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S28" target="S29">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1800.0" y="2975.0" />
+              <mxPoint x="1800.0" y="3150.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e34" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S29" target="S30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1994.0" y="3245.0" />
+              <mxPoint x="245.0" y="3245.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e35" value="释放后判定未签到 → 爽约" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;dashed=1;" edge="1" parent="1" source="S19" target="S31">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2300.0" y="1877.2" />
+              <mxPoint x="2300.0" y="3310.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e36" value="" style="edgeStyle=none;html=1;rounded=0;endArrow=block;endFill=1;strokeColor=#5A5A5A;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#2B2B2B;" edge="1" parent="1" source="S31" target="S32">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2016.0" y="3380.0" />
+              <mxPoint x="245.0" y="3380.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="图例：圆角矩形＝任务/活动；菱形＝排他网关（XOR，仅一条分支被激活）；双圈＝定时事件（timer）；胶囊＝起点/终点；虚线＝中断或异常路径。节点左上角编号对应 docs/swimlane-steps.md 步骤说明表，状态编号对应 docs/booking-status-enum.md。&#10;金额一律以「分」为整数存储。图中所有阈值均为建议值，逐项标注「待客户确认」；若核心团队提供访谈纪要与 SOP 卡片，以访谈纪要为准修订，并在修订记录中标注修订来源。" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fillColor=#FFFBEA;strokeColor=#D6B656;fontSize=12;fontColor=#5B4A1F;" vertex="1" parent="1">
+          <mxGeometry x="30" y="3575" width="2340" height="76" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

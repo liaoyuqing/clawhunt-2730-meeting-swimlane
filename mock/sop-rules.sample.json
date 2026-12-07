@@ -1,0 +1,208 @@
+{
+  "$schema": "sop-rules.sample/1.0",
+  "description": "会议室预订流程的规则与状态示例配置（S1-BP-014）。所有数值均为建议默认值，与 docs/cancellation-noshow-rules.md 中标注「待客户确认」的阈值一一对应，接入时应由配置中心下发，禁止写死在业务代码里。",
+  "revision": "v1.0",
+  "thresholds": {
+    "reminder_before_minutes": 15,
+    "checkin_window_minutes": 15,
+    "cancel_free_hours": 2,
+    "advance_booking_days": 14,
+    "max_booking_hours": 4,
+    "min_booking_minutes": 30,
+    "noshow_limit_per_month": 3,
+    "noshow_block_days": 7,
+    "approval_timeout_hours": 24
+  },
+  "money": {
+    "unit": "fen",
+    "storage": "integer",
+    "note": "金额以「分」为整数存储，禁止浮点参与计算"
+  },
+  "states": [
+    {
+      "code": "ST01",
+      "state": "已预订",
+      "terminal": false
+    },
+    {
+      "code": "ST02",
+      "state": "待审批",
+      "terminal": false
+    },
+    {
+      "code": "ST03",
+      "state": "待签到",
+      "terminal": false
+    },
+    {
+      "code": "ST04",
+      "state": "使用中",
+      "terminal": false
+    },
+    {
+      "code": "ST05",
+      "state": "已完成",
+      "terminal": true
+    },
+    {
+      "code": "ST06",
+      "state": "已取消",
+      "terminal": true
+    },
+    {
+      "code": "ST07",
+      "state": "已释放",
+      "terminal": false
+    },
+    {
+      "code": "ST08",
+      "state": "爽约",
+      "terminal": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "T01",
+      "from": "（新建）",
+      "to": "待审批",
+      "actor": "会员空间平台",
+      "step": "S06→S09",
+      "trigger": "额度判断命中「企业已开启审批」分支，系统生成待审批单"
+    },
+    {
+      "id": "T02",
+      "from": "（新建）",
+      "to": "已预订",
+      "actor": "会员空间平台",
+      "step": "S06→S07/S08→S10",
+      "trigger": "额度内直接预订，或超额度按价目表确认计费后下单成功"
+    },
+    {
+      "id": "T03",
+      "from": "待审批",
+      "to": "已预订",
+      "actor": "企业管理员",
+      "step": "S09→S10",
+      "trigger": "企业管理员在审批时限内审批通过"
+    },
+    {
+      "id": "T04",
+      "from": "待审批",
+      "to": "已取消",
+      "actor": "企业管理员",
+      "step": "S09→S11",
+      "trigger": "企业管理员驳回且申请人选择放弃，或申请人在审批中撤回"
+    },
+    {
+      "id": "T05",
+      "from": "已预订",
+      "to": "待签到",
+      "actor": "会员空间平台",
+      "step": "S10→S12",
+      "trigger": "开始前提醒定时事件触发，预订进入签到窗口"
+    },
+    {
+      "id": "T06",
+      "from": "待签到",
+      "to": "使用中",
+      "actor": "会员企业员工",
+      "step": "S13/S14→S15→S16",
+      "trigger": "开始后签到窗口内会员扫码签到，或前台核验身份后代客签到成功"
+    },
+    {
+      "id": "T07",
+      "from": "待签到",
+      "to": "已释放",
+      "actor": "会员空间平台",
+      "step": "S17→S19",
+      "trigger": "未签到超时定时事件触发且无签到记录，系统自动释放房间"
+    },
+    {
+      "id": "T08",
+      "from": "已释放",
+      "to": "爽约",
+      "actor": "会员空间平台",
+      "step": "S19→S31",
+      "trigger": "释放同时判定会员未履约，写入一次爽约计数并通知会员"
+    },
+    {
+      "id": "T09",
+      "from": "使用中",
+      "to": "使用中",
+      "actor": "会员企业员工",
+      "step": "S16→S20→S21",
+      "trigger": "延长申请经校验后续时段空闲后通过，占用时段顺延"
+    },
+    {
+      "id": "T10",
+      "from": "使用中",
+      "to": "使用中",
+      "actor": "前台",
+      "step": "S18→S20→S21",
+      "trigger": "前台现场发起换房，目标房间时段空闲，房间与时段更新"
+    },
+    {
+      "id": "T11",
+      "from": "使用中",
+      "to": "已完成",
+      "actor": "会员空间平台",
+      "step": "S22",
+      "trigger": "会员离场或到达结束时间，平台记录实际使用时长"
+    },
+    {
+      "id": "T12",
+      "from": "已预订",
+      "to": "已取消",
+      "actor": "会员企业员工",
+      "step": "S27/S28→S29",
+      "trigger": "开始前免扣额度窗口内提交取消，房间立即释放"
+    },
+    {
+      "id": "T13",
+      "from": "待签到",
+      "to": "已取消",
+      "actor": "会员企业员工",
+      "step": "S27/S28→S29",
+      "trigger": "临近开始提交取消，按预订时长扣减额度，房间立即释放"
+    },
+    {
+      "id": "T14",
+      "from": "已预订",
+      "to": "已取消",
+      "actor": "企业管理员",
+      "step": "S09→S11",
+      "trigger": "审批驳回后申请人放弃，申请关闭"
+    },
+    {
+      "id": "T15",
+      "from": "已预订",
+      "to": "爽约",
+      "actor": "会员空间平台",
+      "step": "S17→S19→S31",
+      "trigger": "始终未签到且未取消，超过开始后签到窗口由定时事件判定"
+    }
+  ],
+  "branches": [
+    {
+      "id": "B1",
+      "gateway": "S06",
+      "label": "① 额度内",
+      "target": "S07",
+      "rule": "剩余额度 ≥ 本次时长"
+    },
+    {
+      "id": "B2",
+      "gateway": "S06",
+      "label": "② 超额度",
+      "target": "S08",
+      "rule": "剩余额度 < 本次时长，按价目表计费"
+    },
+    {
+      "id": "B3",
+      "gateway": "S06",
+      "label": "③ 需企业审批",
+      "target": "S09",
+      "rule": "企业开启了预订审批开关"
+    }
+  ]
+}
