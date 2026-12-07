@@ -166,9 +166,9 @@
             <mxGeometry x="70.0" y="2830" width="290" height="90" as="geometry" />
           </mxCell>
         </object>
-        <object id="S29" label="判定取消时点：开始前 ≥2 小时不扣额度；&#10;&lt;2 小时按预订时长扣额度（待客户确认）&#10;→ 状态=已取消" stepId="S29" kind="task" lane="会员空间平台">
+        <object id="S29" label="判定取消时点：&#10;开始前 ≥2 小时（待客户确认）不扣额度&#10;&lt;2 小时（待客户确认）按预订时长扣额度&#10;→ 状态=已取消" stepId="S29" kind="task" lane="会员空间平台">
           <mxCell style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontColor=#222222;" vertex="1" parent="lane-platform">
-            <mxGeometry x="90.0" y="2990" width="440" height="120" as="geometry" />
+            <mxGeometry x="90.0" y="2990" width="440" height="132" as="geometry" />
           </mxCell>
         </object>
         <object id="S30" label="收到取消结果&#10;与额度变动通知" stepId="S30" kind="end" lane="会员企业员工">

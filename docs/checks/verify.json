@@ -76,14 +76,14 @@
       "title": "PNG 成品可打开且非空白",
       "ac": "交付物",
       "ok": true,
-      "detail": "2400x3665，15190 色，非底色占比 55.2%（底色 (252, 253, 254)），693 KB"
+      "detail": "2400x3665，15185 色，非底色占比 55.3%（底色 (252, 253, 254)），696 KB"
     },
     {
       "id": "V12",
       "title": "PDF 矢量且文本可检索",
       "ac": "交付物",
       "ok": true,
-      "detail": "1 页 1728x2639pt，可提取文本 1192 字（含 5 泳道名 / 三分支标记 / 待客户确认）"
+      "detail": "1 页 1728x2639pt，可提取文本 1198 字（含 5 泳道名 / 三分支标记 / 待客户确认）"
     },
     {
       "id": "V13",
@@ -104,7 +104,7 @@
       "title": "重渲染产物逐字节一致",
       "ac": "确定性",
       "ok": true,
-      "detail": "重建产物与仓库一致：swimlane-meeting-room.drawio=c4520bf316f0 swimlane-meeting-room.png=ff475b92f51e swimlane-meeting-room.pdf=8d4fdbf8539d"
+      "detail": "重建产物与仓库一致：swimlane-meeting-room.drawio=5a5119582ef5 swimlane-meeting-room.png=5e49b605cf45 swimlane-meeting-room.pdf=bf02fb1a00ec"
     },
     {
       "id": "V16",

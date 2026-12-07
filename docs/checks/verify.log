@@ -10,11 +10,11 @@ repo: repo
 [PASS] V08 前台代订在图中可见                      前台 4 步：S02、S14、S18、S28（含代客预订 / 代客签到 / 现场换房）
 [PASS] V09 图中阈值全部标注                       8 个带数值的节点（S03、S12、S15、S17、S19、S29、S31、S32）均标注「待客户确认」
 [PASS] V10 布局无重叠无穿节点                      无重叠 / 无连线穿节点 / 全部正交 / 节点均在画布内（2400x3665）
-[PASS] V11 PNG 成品可打开且非空白                  2400x3665，15190 色，非底色占比 55.2%（底色 (252, 253, 254)），693 KB
-[PASS] V12 PDF 矢量且文本可检索                   1 页 1728x2639pt，可提取文本 1192 字（含 5 泳道名 / 三分支标记 / 待客户确认）
+[PASS] V11 PNG 成品可打开且非空白                  2400x3665，15185 色，非底色占比 55.3%（底色 (252, 253, 254)），696 KB
+[PASS] V12 PDF 矢量且文本可检索                   1 页 1728x2639pt，可提取文本 1198 字（含 5 泳道名 / 三分支标记 / 待客户确认）
 [PASS] V13 示例配置与文档一致                      9 个阈值 / 15 条流转与枚举表表 2 一致
 [PASS] V14 仓库无本机路径与占位符                    扫描 17 个文本文件，无本机绝对路径 / 密钥 / 占位符
-[PASS] V15 重渲染产物逐字节一致                     重建产物与仓库一致：swimlane-meeting-room.drawio=c4520bf316f0 swimlane-meeting-room.png=ff475b92f51e swimlane-meeting-room.pdf=8d4fdbf8539d
+[PASS] V15 重渲染产物逐字节一致                     重建产物与仓库一致：swimlane-meeting-room.drawio=5a5119582ef5 swimlane-meeting-room.png=5e49b605cf45 swimlane-meeting-room.pdf=bf02fb1a00ec
 [PASS] V16 交付清单数量核对                       节点 32 / 连线 36 / 步骤表 32 行 / 仓库 21 个文件
 
 RESULT: 16 checks, 16 passed, 0 failed
